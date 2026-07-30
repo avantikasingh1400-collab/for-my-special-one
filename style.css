@@ -1,0 +1,494 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#090909;
+    overflow:hidden;
+    color:white;
+}
+
+/* ==========================
+   BACKGROUND
+========================== */
+
+#floating-hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* ==========================
+   PAGES
+========================== */
+
+.page{
+    position:absolute;
+    inset:0;
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    animation:fade .8s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================
+   GLASS CARD
+========================== */
+
+.glass{
+
+    width:90%;
+    max-width:700px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:28px;
+
+    padding:45px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 35px rgba(255,20,147,.18);
+
+}
+
+/* ==========================
+   TITLES
+========================== */
+
+.main-title{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:52px;
+
+    color:#ff69b4;
+
+    margin-bottom:18px;
+
+    text-shadow:
+    0 0 12px hotpink,
+    0 0 25px deeppink;
+
+}
+
+.question{
+
+    font-size:32px;
+
+    font-weight:600;
+
+    color:#ff82c5;
+
+    margin-bottom:55px;
+
+}
+
+.you-text{
+
+    margin-top:25px;
+
+    font-size:38px;
+
+    color:#ff78bc;
+
+}
+
+.thanks{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:48px;
+
+    color:#ff73ba;
+
+    margin-bottom:18px;
+
+}
+
+.small-text{
+
+    color:#ffd7eb;
+
+    font-size:17px;
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+.btn{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:14px 36px;
+
+    border-radius:50px;
+
+    background:linear-gradient(135deg,#ff1493,#ff6fb5);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    box-shadow:
+    0 0 18px rgba(255,20,147,.5);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 0 28px hotpink;
+
+}
+/* ==========================
+   PAGE 2
+========================== */
+
+.choice-area{
+
+    position:relative;
+
+    width:420px;
+
+    height:180px;
+
+    margin:auto;
+
+}
+
+#yesBtn{
+
+    position:absolute;
+
+    left:70px;
+
+    top:60px;
+
+}
+
+#noBtn{
+
+    position:absolute;
+
+    right:70px;
+
+    top:60px;
+
+}
+
+#funText{
+
+    margin-top:35px;
+
+    min-height:25px;
+
+    color:#ffc9e5;
+
+    font-size:16px;
+
+}
+
+/* ==========================
+   HEART
+========================== */
+
+.heart-container{
+
+    position:relative;
+
+    width:220px;
+
+    height:220px;
+
+    margin:auto;
+
+}
+
+.heart-glow{
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:#ff149344;
+
+    filter:blur(60px);
+
+    animation:glow 2s infinite alternate;
+
+}
+
+.heart{
+
+    position:absolute;
+
+    left:50%;
+
+    top:50%;
+
+    width:120px;
+
+    height:120px;
+
+    background:linear-gradient(135deg,#ff5fb2,#ff1493);
+
+    transform:translate(-50%,-50%) rotate(-45deg);
+
+    animation:beat 1.5s infinite;
+
+    box-shadow:0 0 30px hotpink;
+}
+
+.heart::before,
+.heart::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+
+    height:120px;
+
+    background:inherit;
+
+    border-radius:50%;
+
+}
+
+.heart::before{
+
+    top:-60px;
+
+    left:0;
+
+}
+
+.heart::after{
+
+    left:60px;
+
+    top:0;
+
+}
+
+/* ==========================
+   LETTER
+========================== */
+
+.letter-card{
+
+    width:90%;
+
+    max-width:760px;
+
+    height:500px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:0 0 30px rgba(255,20,147,.18);
+
+}
+
+.letter-card h2{
+
+    color:#ff78bc;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+#letterBox{
+
+    height:360px;
+
+    overflow-y:auto;
+
+    white-space:pre-line;
+
+    text-align:left;
+
+    line-height:1.9;
+
+    color:#ffe8f3;
+
+    font-size:16px;
+
+    padding-right:8px;
+
+}
+
+#letterBox::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+#letterBox::-webkit-scrollbar-thumb{
+
+    background:#ff69b4;
+
+    border-radius:20px;
+
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+@keyframes beat{
+
+0%,100%{
+
+transform:translate(-50%,-50%) rotate(-45deg) scale(1);
+
+}
+
+50%{
+
+transform:translate(-50%,-50%) rotate(-45deg) scale(1.08);
+
+}
+
+}
+
+@keyframes glow{
+
+from{
+
+opacity:.5;
+transform:scale(1);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1.15);
+
+}
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+.main-title{
+
+font-size:40px;
+
+}
+
+.question{
+
+font-size:26px;
+
+}
+
+.choice-area{
+
+width:100%;
+
+}
+
+#yesBtn{
+
+left:10%;
+
+}
+
+#noBtn{
+
+right:10%;
+
+}
+
+.letter-card{
+
+height:420px;
+
+padding:20px;
+
+}
+
+#letterBox{
+
+height:300px;
+
+}
+
+}
